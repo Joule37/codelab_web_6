@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172554">
+  <title>Perpustakaan — Katalog Buku</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">B</span><span>RuangBaca<small>PERPUSTAKAAN DIGITAL</small></span></a>
+    <div class="api-indicator"><span class="dot"></span><span id="api-status">Menghubungkan API</span></div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div><p class="eyebrow">KOLEKSI PERPUSTAKAAN</p><h1>Temukan bacaan<br><em>berikutnya.</em></h1>
+      <p class="hero-copy">Jelajahi koleksi buku yang tersimpan langsung di database perpustakaan.</p></div>
+      <div class="hero-art" aria-hidden="true"><div class="book book-one"></div><div class="book book-two"></div><div class="book book-three"></div><span>READ<br>MORE</span></div>
+    </section>
+    <section class="toolbar">
+      <div><p class="eyebrow">KATALOG</p><h2>Daftar buku <span id="book-count">—</span></h2></div>
+      <button class="button button-light" id="refresh-btn" type="button">↻ Muat ulang</button>
+    </section>
+    <p id="status-message" class="status-message" role="status">Memuat katalog buku...</p>
+    <section id="book-list" class="book-grid" aria-live="polite"></section>
+    <section class="admin-panel">
+      <div class="panel-heading"><div><p class="eyebrow">AKSES ADMIN</p><h2>Kelola koleksi</h2></div><span class="secure-label">JWT PROTECTED</span></div>
+      <div class="login-area" id="login-area">
+        <p class="muted">Login menggunakan akun dengan role <b>admin</b> untuk menambah atau menghapus buku.</p>
+        <form id="login-form" class="login-form">
+          <label>Email<input type="email" name="email" placeholder="admin@example.com" required></label>
+          <label>Password<input type="password" name="password" placeholder="Password" required></label>
+          <button class="button button-dark" type="submit">Login admin</button>
+        </form>
+        <p id="login-error" class="form-error" role="alert"></p>
+      </div>
+      <div id="admin-area" hidden>
+        <div class="logged-in"><span id="admin-name"></span><button id="logout-btn" class="text-button" type="button">Logout</button></div>
+        <form id="book-form" class="book-form" novalidate>
+          <div class="field"><label for="title">Judul buku</label><input id="title" name="title" maxlength="255" placeholder="Contoh: Laskar Pelangi" required><small class="field-error" data-error="title"></small></div>
+          <div class="field"><label for="author">Nama penulis</label><input id="author" name="author" maxlength="255" placeholder="Contoh: Andrea Hirata" required><small class="field-error" data-error="author"></small></div>
+          <button class="button button-dark submit-button" type="submit">＋ Tambahkan buku</button>
+        </form>
+        <p id="form-feedback" class="form-feedback" role="status"></p>
+      </div>
+    </section>
+    <footer>RuangBaca <span>•</span> Integrasi Frontend REST API Laravel — Modul 6</footer>
+  </main>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
